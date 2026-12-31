@@ -1,0 +1,47 @@
+[project]
+name = "cinewave-agent-cli"
+version = "0.1.0.dev0"
+description = "Chat with CineAgent, the CineWave demo cinema's assistant, in the terminal."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.14"
+dependencies = [
+  "httpx>=0.29",
+  "keyring>=25.7",
+  "platformdirs>=4.5",
+  "pydantic>=2.14",
+  "rich>=15.0",
+  "typer>=0.35",
+]
+
+[project.scripts]
+cinewave = "cinewave_cli.main:app"
+
+[dependency-groups]
+dev = ["pyright>=1.1.414", "pytest>=9.2", "ruff>=0.17"]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "cinewave_cli"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "N", "PT", "RUF", "S", "SIM", "UP", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "standard"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error", "ignore::getpass.GetPassWarning"]
