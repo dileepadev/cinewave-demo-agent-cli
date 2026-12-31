@@ -1,6 +1,6 @@
 [project]
 name = "cinewave-agent-cli"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Chat with CineAgent, the CineWave demo cinema's assistant, in the terminal."
 readme = "README.md"
 license = "MIT"
