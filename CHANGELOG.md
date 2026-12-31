@@ -11,7 +11,23 @@ Changes are organized into the following categories:
 
 ## [Unreleased]
 
-- Changes for the next release are available in development branches.
+A rewrite. The CLI is now a client of the agent API, installed as `cinewave`.
+
+### Added
+
+- `cinewave login`, `logout`, `whoami` and `chat`, with streamed Markdown answers (#2).
+- The session in the system's keyring, or in a private file without one, renewed by itself (#2).
+- A confirmation before anything is held or cancelled, which defaults to no (#2).
+- `cinewave chat "…"` for one question, also in scripts (#2).
+- Packaging for `uv tool install`, 27 tests, CI, CodeQL and Dependabot (#3).
+
+### Changed
+
+- Python 3.14 and uv (#3).
+
+### Removed
+
+- Azure AI Foundry, the copy of the agent, and the scripts that deleted every agent and thread in an Azure project (#2).
 
 ## [0.1.0-beta.1] - 2026-12-31
 
