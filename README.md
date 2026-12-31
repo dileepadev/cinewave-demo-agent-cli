@@ -1,89 +1,94 @@
 # CineWave Agent CLI
 
-The **CineWave Agent CLI** is a command-line interface that connects to the [`cinewave-core-api`](../cinewave-core-api/). It enables interaction with movie data, showtimes, and booking functionality, similar to how the CineWave web portal operates.
+> Chat with CineAgent, the assistant of the CineWave demo cinema, in your terminal. Find a movie, hold seats, and look after your bookings. Nothing changes until you type yes.
 
-This app is designed to provide fast, flexible access to the CineWave ecosystem directly from the terminal.
+[![CI](https://github.com/dileepadev/cinewave-demo-agent-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/dileepadev/cinewave-demo-agent-cli/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/dileepadev/cinewave-demo-agent-cli/actions/workflows/codeql.yml/badge.svg)](https://github.com/dileepadev/cinewave-demo-agent-cli/actions/workflows/codeql.yml)
 
-## ✨ Features
+**Demo project.** The cinema and its movies are made up, and payments run in test mode only.
 
-* **CineAgent** is a virtual AI agent that provides information about the company, manages movie bookings, and assists with all cinema-related services.
-* Connects to the [`cinewave-core-api`](../cinewave-core-api/) for real-time data
-* Chat-style interaction through the command-line interface
-* Supports core CineWave functionalities:
-
-  * List movies
-  * View showtimes
-  * Manage bookings
-  * And more — all from your terminal
-
-## 📁 Folder Structure
+**Stack:** Python 3.14 · Typer · Rich · HTTPX · uv
 
 ```text
-cinewave-agent-cli/
-├── api/                   # Interfaces with cinewave-core-api
-├── config/                # CLI configuration and constants
-├── __init__.py            # Marks the package; may include setup logic if needed
-├── .env.example           # Example environment configuration
-├── .gitignore             # Files to exclude from version control
-├── app.py                 # CLI application entry point
-├── README.md              # Project documentation
-└── requirements.txt       # Project dependencies
+You: Hold E4, E5 for Orbit Nine
+╭─ Hold 2 seats ───────────────────────╮
+│ Orbit Nine                           │
+│ Fri 1 Jan, 19:30, Hall 1             │
+│ Seats E4, E5                         │
+│ LKR 3,000, to pay within 10 minutes  │
+╰──────────────────────────────────────╯
+Confirm? [y/n] (n): y
+Seats E4, E5 for Orbit Nine are held for ten minutes.
 ```
 
-> **Note:** This repo is separate from [`cinewave-core-api`](../cinewave-core-api/), which must be running for the CLI to function.
+## The four repositories
 
-## 🚀 Getting Started
+| Repository | What it does |
+| --- | --- |
+| [cinewave-demo-core-api](https://github.com/dileepadev/cinewave-demo-core-api) | Accounts, catalog, bookings, payments, admin |
+| [cinewave-demo-agent-api](https://github.com/dileepadev/cinewave-demo-agent-api) | CineAgent, the assistant that finds movies and holds seats |
+| [cinewave-demo-portal](https://github.com/dileepadev/cinewave-demo-portal) | The web app for customers and staff |
+| **cinewave-demo-agent-cli** (this one) | CineAgent in the terminal |
 
-### 1. Create a virtual environment
+## Quickstart
+
+1. Start CineWave on your computer with the [core API's quickstart](https://github.com/dileepadev/cinewave-demo-core-api#quickstart).
+2. Install the CLI with [uv](https://docs.astral.sh/uv/):
+
+   ```bash
+   uv tool install git+https://github.com/dileepadev/cinewave-demo-agent-cli
+   ```
+
+3. Sign in with the demo account, and chat:
+
+   ```bash
+   cinewave login --demo
+   cinewave chat
+   ```
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `cinewave login` | Signs in. The password is asked for, never taken as an option |
+| `cinewave login --demo` | Signs in to the public demo account |
+| `cinewave chat` | Starts a chat. `/new` starts again, `/exit` leaves |
+| `cinewave chat "My bookings"` | Asks one thing and exits. Works in scripts, which can never confirm an action |
+| `cinewave whoami` | Shows who is signed in |
+| `cinewave logout` | Signs out, here and on the server |
+
+## Configuration
+
+| Variable | Default |
+| --- | --- |
+| `CINEWAVE_CORE_API_URL` | `http://localhost:8000` |
+| `CINEWAVE_AGENT_API_URL` | `http://localhost:9000` |
+| `CINEWAVE_PORTAL_URL` | `http://localhost:3000`, for the checkout links |
+
+An address on another computer must use `https://`.
+
+## Security
+
+- The session is kept in your system's keyring. Where there is none, it goes to a file that only you can read, and `login` says so.
+- Access tokens last 15 minutes and are renewed by themselves. Tokens are never printed.
+- Confirmations default to no, and show what the core API says will happen.
+- Terminal control codes in answers are removed.
+
+## Development
 
 ```bash
-python -m venv .venv
+uv sync
+uv run ruff check . && uv run ruff format --check .
+uv run pyright
+uv run pytest
 ```
 
-### 2. Activate the virtual environment
+The tests use fake servers and a fake keyring, so they never touch your own session.
 
-#### 🔵 On **macOS/Linux**
+## Contributing
 
-```bash
-source .venv/bin/activate
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
-#### 🔵 On **Windows** (CMD)
+## License
 
-```cmd
-.venv\Scripts\activate.bat
-```
-
-#### 🔵 On **Windows** (PowerShell)
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Configure environment variables
-
-Copy the `.env.example` file and rename it to `.env`, then fill in the required values.
-
-```bash
-cp .env.example .env  # On Windows: use copy .env.example .env
-```
-
-### 5. Start the Core API
-
-Make sure the [`cinewave-core-api`](../cinewave-core-api/) is running and accessible.
-
-### 6. Run the CLI application
-
-```bash
-python app.py
-```
-
-## 📝 License
-
-This project is licensed under the [MIT License](https://github.com/dileepadev/cinewave-demo-agent-cli/blob/main/LICENSE).
+[MIT](LICENSE)
